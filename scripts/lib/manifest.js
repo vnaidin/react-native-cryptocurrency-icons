@@ -12,6 +12,9 @@ function readManifest() {
 		if (!STATUSES.includes(entry.status)) {
 			throw new Error(`manifest.json: "${symbol}" has unknown status "${entry.status}"`);
 		}
+		if (entry.status === "deprecated" && !/^\d{4}-\d{2}-\d{2}$/.test(entry.deprecatedSince)) {
+			throw new Error(`manifest.json: "${symbol}" is deprecated but has no deprecatedSince date`);
+		}
 		if (entry.status === "active" && !entry.coingeckoId) {
 			throw new Error(`manifest.json: "${symbol}" is active but has no coingeckoId`);
 		}

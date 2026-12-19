@@ -32,11 +32,13 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci
-      - name: Add and refresh icons
+      - name: Add, refresh and clean up icons
         run: |
           PREVIEW="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$BRANCH"
           for attempt in 1 2 3; do
-            npm run sync:add -- --top="$TOP" --summary="$RUNNER_TEMP/summary.md" --preview-base="$PREVIEW" && exit 0
+            npm run sync:add -- --top="$TOP" --summary="$RUNNER_TEMP/summary.md" --preview-base="$PREVIEW" \
+              && npm run sync:prune -- --summary="$RUNNER_TEMP/prune.md" \
+              && exit 0
             # CoinGecko limits shared runner addresses, give it time to reset.
             [ "$attempt" = 3 ] || sleep 120
           done
@@ -44,7 +46,9 @@ jobs:
       - run: npm run build
       - name: Open or update the pull request
         run: |
-          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          # Cleanup goes first: the long icon table may be cut to fit the PR body.
+          cat "$RUNNER_TEMP/prune.md" "$RUNNER_TEMP/summary.md" > "$RUNNER_TEMP/full.md"
+          cat "$RUNNER_TEMP/full.md" >> "$GITHUB_STEP_SUMMARY"
           if [ -z "$(git status --porcelain)" ]; then
             echo "Icons are up to date."
             exit 0
@@ -58,7 +62,7 @@ jobs:
           git commit -m "feat: update cryptocurrency icons"
           git push --force origin "$BRANCH"
           # GitHub caps a PR body at 65536 characters.
-          head -c 60000 "$RUNNER_TEMP/summary.md" > "$RUNNER_TEMP/body.md"
+          head -c 60000 "$RUNNER_TEMP/full.md" > "$RUNNER_TEMP/body.md"
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
             gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
           else
