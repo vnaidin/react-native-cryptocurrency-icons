@@ -6,15 +6,22 @@ const originalsDir = path.join(__dirname, "../icons/originals");
 const iconsDir = path.join(__dirname, "../icons/128");
 const nativeDir = path.join(__dirname, "../icons/native");
 const iconsMapPath = path.join(__dirname, "../src/iconsMap.ts");
+const readmePath = path.join(__dirname, "../README.md");
+const webIconsListPath = path.join(__dirname, "../src/webIconsList.ts");
 
 const SIZE = 128;
 // What React Native bundles. Change this to trade sharpness for app size.
 const NATIVE_SIZE = 95;
 
+// --only=btc,eth renders just those icons and leaves the other image files alone.
+const onlyArg = process.argv.find((a) => a.startsWith("--only="));
+const only = onlyArg && new Set(onlyArg.slice("--only=".length).split(","));
+const selected = (file) => !only || only.has(path.parse(file).name);
+
 async function resizeOriginals() {
 	const pngs = fs
 		.readdirSync(originalsDir)
-		.filter((f) => f.endsWith(".png") && !f.startsWith("placeholder"));
+		.filter((f) => f.endsWith(".png") && !f.startsWith("placeholder") && selected(f));
 
 	if (pngs.length === 0) return;
 
@@ -36,16 +43,15 @@ async function resizeOriginals() {
 				.png()
 				.toFile(dest);
 
-			console.log(`  ${file} → icons/128/${file}`);
 		})
 	);
 }
 
 async function generateNativeIcons() {
-	fs.rmSync(nativeDir, { recursive: true, force: true });
+	if (!only) fs.rmSync(nativeDir, { recursive: true, force: true });
 	fs.mkdirSync(nativeDir, { recursive: true });
 
-	const pngs = fs.readdirSync(iconsDir).filter((f) => f.endsWith(".png"));
+	const pngs = fs.readdirSync(iconsDir).filter((f) => f.endsWith(".png") && selected(f));
 	const sizeOf = (dir) =>
 		fs.readdirSync(dir).reduce((sum, f) => sum + fs.statSync(path.join(dir, f)).size, 0);
 
@@ -93,6 +99,25 @@ function generateSources() {
 			``,
 		].join("\n")
 	);
+
+	// webIconsList.ts
+	fs.writeFileSync(
+		webIconsListPath,
+		[
+			`/**`,
+			` * Auto-generated list of all available icon symbols for web use.`,
+			` * Used by the web entry point to check if a symbol has a matching PNG before attempting to load it.`,
+			` * Run \`npm run generate\` to regenerate this list alongside iconsMap.ts.`,
+			` */`,
+			`export const webIconsList: ReadonlySet<string> = new Set([`,
+			...symbols.map((symbol) => `\t"${symbol}",`),
+			`]);`,
+			``,
+		].join("\n")
+	);
+
+	const readme = fs.readFileSync(readmePath, "utf8");
+	fs.writeFileSync(readmePath, readme.replace(/^\d+\+? (?=cryptocurrency icons)/m, `${symbols.length} `));
 
 	console.log(`Generated ${symbols.length} icons.`);
 }

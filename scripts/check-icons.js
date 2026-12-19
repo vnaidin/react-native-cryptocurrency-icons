@@ -42,3 +42,12 @@ if (unreferenced.length) {
 	);
 	unreferenced.forEach((f) => console.log(f));
 }
+
+const count = new Set([...content.matchAll(/^\t"?([\w$-]+)"?: require\(/gm)].map((m) => m[1])).size;
+const readmeCount = fs.readFileSync(path.join(projectRoot, "README.md"), "utf8").match(/^(\d+)\+? cryptocurrency icons/m);
+const staleCount = !readmeCount || Number(readmeCount[1]) !== count;
+if (staleCount) {
+	console.log(`\nREADME.md should say ${count} icons, run "npm run generate".`);
+}
+
+if (missing.length || unreferenced.length || staleCount) process.exit(1);
