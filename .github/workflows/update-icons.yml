@@ -28,8 +28,6 @@ jobs:
       HUSKY: 0
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version: "22"

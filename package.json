@@ -1,6 +1,6 @@
 {
 	"name": "@vnaidin/react-native-cryptocurrency-icons",
-	"version": "0.0.38",
+	"version": "0.0.39",
 	"description": "React Native cryptocurrency icons as image components",
 	"license": "CC0-1.0",
 	"repository": {
@@ -72,7 +72,7 @@
 		"generate": "node scripts/generate.js && node scripts/check-icons.js",
 		"check": "node scripts/check-icons.js",
 		"sync": "node scripts/sync.js",
-		"sync:add": "node scripts/add-icons.js && node scripts/check-icons.js",
+		"sync:add": "node scripts/add-icons.js",
 		"generateDoc": "node scripts/generate-html-gallery.js",
 		"deploy:docs": "npm run generateDoc && npx gh-pages -d docs"
 	},

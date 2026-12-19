@@ -213,6 +213,9 @@ async function main() {
 		execFileSync(process.execPath, [path.join(__dirname, "generate.js"), `--only=${only}`], { stdio: "inherit" });
 	}
 
+	// Run here, not in package.json: npm passes "--" arguments only to the last command.
+	execFileSync(process.execPath, [path.join(__dirname, "check-icons.js")], { stdio: "inherit" });
+
 	const summaryPath = option("summary");
 	if (summaryPath) {
 		const images = new Map(markets.map((c) => [c.id, c.image]));
