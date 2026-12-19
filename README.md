@@ -1,6 +1,6 @@
 # React Native Cryptocurrency Icons
 
-827 cryptocurrency icons as PNG components for React Native. Works with bare RN, Expo, and any Metro-based workflow — no native linking, no SVG renderer needed.
+577 cryptocurrency icons as PNG components for React Native. Works with bare RN, Expo, and any Metro-based workflow — no native linking, no SVG renderer needed.
 
 **[Browse the gallery →](https://vnaidin.github.io/react-native-cryptocurrency-icons)**
 
@@ -63,6 +63,12 @@ Missing a coin? [Open an issue](https://github.com/vnaidin/react-native-cryptocu
 
 ---
 
+## Removed icons
+
+Icons of coins that are no longer traded are marked `deprecated` in [icons/manifest.json](icons/manifest.json) and removed after 90 days. After that the symbol shows the placeholder. If your app still needs one, open an issue.
+
+---
+
 ## Dev reference
 
 ```sh
@@ -71,6 +77,7 @@ npm run build        # Compile TypeScript (src/ → dist/) — run before commit
 npm run check        # Validate iconsMap.ts ↔ icons/native/ are in sync (bidirectional)
 npm run sync         # Report missing, renamed and outdated icons vs CoinGecko (changes nothing)
 npm run sync:add     # Add missing top coins and refresh changed logos from open repositories
+npm run sync:prune   # Deprecate icons of inactive coins, delete those deprecated for 90 days
 npm run generateDoc  # Regenerate docs/index.html gallery
 ```
 
