@@ -30,11 +30,12 @@ jobs:
         id: check
         run: |
           # Compare with the last release, so a skipped or failed run loses nothing.
-          BEFORE=$(git describe --tags --abbrev=0 --match 'v*')
-          OLD_VERSION=$(git show "$BEFORE:package.json" | node -p "JSON.parse(require('fs').readFileSync(0)).version")
-          NEW_VERSION=$(node -p "require('./package.json').version")
+          BEFORE=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          version_of() { node -p "JSON.parse(require('fs').readFileSync(0)).version"; }
           # Dev dependency updates alone do not need a release.
-          if [ "$OLD_VERSION" != "$NEW_VERSION" ] || git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -E '^(src/|icons/(128|native)/)' > /dev/null; then
+          if [ -z "$BEFORE" ] \
+            || [ "$(git show "$BEFORE:package.json" | version_of)" != "$(version_of < package.json)" ] \
+            || ! git diff --quiet "$BEFORE" HEAD -- src icons/128 icons/native; then
             echo "changed=true" >> $GITHUB_OUTPUT
           else
             echo "changed=false" >> $GITHUB_OUTPUT
