@@ -50,17 +50,23 @@ async function fetchUnrankedCaps(manifest, markets) {
 				.filter((id) => id && !ranked.has(id))
 		),
 	];
-	const caps = new Map();
+	const coins = await fetchCoins(ids);
+	return new Map([...coins].map(([id, c]) => [id, c.market_cap || 0]));
+}
+
+// Current market data by id. Ids CoinGecko no longer lists are absent.
+async function fetchCoins(ids) {
+	const coins = new Map();
 	for (let i = 0; i < ids.length; i += PAGE_SIZE) {
 		const batch = await get(
 			`/coins/markets?vs_currency=usd&per_page=${PAGE_SIZE}&ids=${ids.slice(i, i + PAGE_SIZE).join(",")}`
 		);
-		batch.forEach((c) => caps.set(c.id, c.market_cap || 0));
+		batch.forEach((c) => coins.set(c.id, c));
 	}
-	return caps;
+	return coins;
 }
 
 const fetchList = () => get("/coins/list?include_platform=true");
 const fetchPlatforms = () => get("/asset_platforms");
 
-module.exports = { KEEP_RANK, isCoin, fetchMarkets, fetchUnrankedCaps, fetchList, fetchPlatforms };
+module.exports = { KEEP_RANK, isCoin, fetchMarkets, fetchUnrankedCaps, fetchCoins, fetchList, fetchPlatforms };

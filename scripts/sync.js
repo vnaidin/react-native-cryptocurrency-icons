@@ -57,6 +57,7 @@ function buildReport({ manifest, iconFiles, markets, unrankedCaps, list, top }) 
 		if (!rankOf.has(id) && (unrankedCaps.get(id) || 0) < minCap) lowRank.push(`\`${symbol}\``);
 	}
 
+	const deprecated = entries.filter(([, e]) => e.status === "deprecated").map(([s]) => `\`${s}\``);
 	const unmatched = entries.filter(([, e]) => e.status === "unmatched").map(([s]) => `\`${s}\``);
 	const noEntry = iconFiles.filter((s) => !icons[s]).map((s) => `\`${s}\``);
 	const noFile = entries.filter(([s]) => !iconFiles.includes(s)).map(([s]) => `\`${s}\``);
@@ -78,8 +79,9 @@ function buildReport({ manifest, iconFiles, markets, unrankedCaps, list, top }) 
 		...section("Skipped as not a coin", filtered),
 		...section("Renamed on CoinGecko", renamed),
 		...section("Symbol now used by another coin", conflicts),
-		...section("Removal candidates: no longer on CoinGecko", delisted),
-		...section(`Removal candidates: outside the top ${KEEP_RANK}`, lowRank, true),
+		...section("No longer on CoinGecko", delisted),
+		...section(`Outside the top ${KEEP_RANK}, kept while traded`, lowRank, true),
+		...section("Deprecated, will be removed", deprecated, true),
 		...section("Not matched to a CoinGecko id, review by hand", unmatched, true),
 	].join("\n");
 }

@@ -13,11 +13,15 @@ on:
       - 'scripts/generate-html-gallery.js'
       - '.github/workflows/publish.yml'
 
+# One release at a time, so two merges never pick the same version.
+concurrency: publish
+
 jobs:
   npm:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
+      contents: write
     steps:
       - uses: actions/checkout@v5
         with:
@@ -25,11 +29,17 @@ jobs:
       - name: Check if npm-relevant files changed
         id: check
         run: |
-          BEFORE="${{ github.event.before }}"
-          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
-            BEFORE=$(git rev-list --max-parents=0 HEAD)
+          # Compare with the last release, so a skipped or failed run loses nothing.
+          BEFORE=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          version_of() { node -p "JSON.parse(require('fs').readFileSync(0)).version"; }
+          # Dev dependency updates alone do not need a release.
+          if [ -z "$BEFORE" ] \
+            || [ "$(git show "$BEFORE:package.json" | version_of)" != "$(version_of < package.json)" ] \
+            || ! git diff --quiet "$BEFORE" HEAD -- src icons/128 icons/native; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false" >> $GITHUB_OUTPUT
           fi
-          git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -qE '^(package\.json|src/)' && echo "changed=true" >> $GITHUB_OUTPUT || echo "changed=false" >> $GITHUB_OUTPUT
       - uses: actions/setup-node@v5
         if: steps.check.outputs.changed == 'true'
         with:
@@ -40,22 +50,33 @@ jobs:
         run: npm install -g npm@latest
       - run: npm install
         if: steps.check.outputs.changed == 'true'
-      - name: Check if this version is already published
+      - name: Pick the next version
         id: version
         if: steps.check.outputs.changed == 'true'
         run: |
-          NAME=$(node -p "require('./package.json').name")
-          VERSION=$(node -p "require('./package.json').version")
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            echo "Version $VERSION is already published, skipping."
-            echo "publish=false" >> $GITHUB_OUTPUT
+          # Patch is bumped automatically. For a minor or major release, set a
+          # higher version in package.json in the pull request.
+          PUBLISHED=$(npm view "$(node -p "require('./package.json').name")" version)
+          # Tags cover releases npm is still processing.
+          LATEST=$( (echo "$PUBLISHED"; git tag -l 'v*' | sed 's/^v//') | sort -V | tail -n 1)
+          CURRENT=$(node -p "require('./package.json').version")
+          if [ "$CURRENT" != "$LATEST" ] && [ "$(printf '%s\n' "$LATEST" "$CURRENT" | sort -V | tail -n 1)" = "$CURRENT" ]; then
+            NEXT=$CURRENT
           else
-            echo "publish=true" >> $GITHUB_OUTPUT
+            NEXT="${LATEST%.*}.$((${LATEST##*.} + 1))"
           fi
+          echo "Latest is $LATEST, publishing $NEXT"
+          npm version "$NEXT" --no-git-tag-version --allow-same-version
+          echo "next=$NEXT" >> $GITHUB_OUTPUT
       - run: npm run build
-        if: steps.version.outputs.publish == 'true'
+        if: steps.check.outputs.changed == 'true'
       - run: npm publish --access public --provenance
-        if: steps.version.outputs.publish == 'true'
+        if: steps.check.outputs.changed == 'true'
+      - name: Tag the release
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ steps.version.outputs.next }}" --target "${{ github.sha }}" --generate-notes
 
   docs:
     runs-on: ubuntu-latest
