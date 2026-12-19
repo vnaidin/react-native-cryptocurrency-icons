@@ -53,8 +53,6 @@ jobs:
             echo "Icons are up to date."
             exit 0
           fi
-          # The version bump makes the merge publish to npm.
-          npm version patch --no-git-tag-version
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"

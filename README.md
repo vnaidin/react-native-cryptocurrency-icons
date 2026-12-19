@@ -81,9 +81,9 @@ npm run sync:prune   # Deprecate icons of inactive coins, delete those deprecate
 npm run generateDoc  # Regenerate docs/index.html gallery
 ```
 
-**Pre-commit hook** (Husky) runs `check` + auto-bumps the patch version in `package.json` — don't edit the version manually.
+**Pre-commit hook** (Husky) runs `check`.
 
-**Publishing** is automatic via GitHub Actions on pushes to `main` that touch `package.json`, `src/**`, or `dist/**`. Always run `npm run build` locally first — `dist/` is committed and included in the published package.
+**Publishing** is automatic. All changes reach `main` through pull requests. When a merge changes `src/**` or the bundled icons, GitHub Actions publishes the next patch version to npm and creates a GitHub release. For a minor or major release, set the new version in `package.json` in your pull request. Otherwise leave it alone: the published version can be ahead of the one in the repository.
 
 **Docs** (`docs/index.html`) are regenerated and deployed to GitHub Pages automatically on pushes to `main` that touch `docs/**`, `scripts/generate-html-gallery.js`, or `src/iconsMap.ts`.
 
