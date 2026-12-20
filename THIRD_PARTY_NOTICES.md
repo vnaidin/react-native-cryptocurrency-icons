@@ -6,7 +6,7 @@
 
 These icons are rendered from [SmolDapp/tokenAssets](https://github.com/SmolDapp/tokenAssets), resized and, where needed, cropped to a circle. They are covered by the license below, not by this package's CC0-1.0 license.
 
-`acu`, `acx`, `aero`, `ai`, `aixbt`, `ap3x`, `apxusd`, `apyusd`, `auki`, `aurora`, `ausd`, `avnt`, `avusd`, `awe`, `axis`, `axl`, `b3`, `bdca`, `bera`, `bio`, `bnkr`, `bold`, `brett`, `brz`, `carv`, `cash`, `cashcat`, `celo`, `celr`, `chfau`, `chip`, `cow`, `crvusd`, `cusd`, `cvx`, `cx`, `dbr`, `degen`, `dg`, `dia`, `diem`, `dinero`, `dodo`, `dola`, `drv`, `earnusd`, `edge`, `eigen`, `elsa`, `ethfi`, `eul`, `eure`, `eusd`, `ewt`, `flock`, `floki`, `folks`, `frax`, `frxusd`, `fxsave`, `g`, `gen`, `geod`, `gho`, `glm`, `hair`, `home`, `hunt`, `hyper`, `icnt`, `iusd`, `kaito`, `keep`, `kmno`, `kntq`, `kta`, `linea`, `lisusd`, `lit`, `lusd`, `magic`, `mask`, `metis`, `mey`, `moca`, `mog`, `montra`, `morpho`, `move`, `msusd`, `musd`, `mvl`, `nalpha`, `neiro`, `nock`, `npc`, `o`, `ocean`, `ogn`, `ohm`, `orbio`, `orbs`, `peaq`, `pmusd`, `pod`, `pons`, `portal`, `pro`, `rave`, `red`, `reusd`, `river`, `rlusd`, `rpl`, `rsc`, `rsr`, `sapien`, `sbc`, `sfrxusd`, `sign`, `sky`, `slc`, `slp`, `sogni`, `soon`, `soso`, `spk`, `spx`, `sqd`, `syn`, `syrup`, `t`, `tao`, `temple`, `tgbp`, `tig`, `toshi`, `trb`, `trust`, `u`, `usd0`, `usd3`, `usdai`, `usdat`, `usdf`, `usdg`, `usds`, `usual`, `uty`, `vana`, `vanta`, `velvet`, `virtual`, `vvv`, `w`, `wct`, `wld`, `wmtx`, `xsgd`, `yb`, `ygg`, `yusd`, `zama`, `zchf`, `zest`, `zeta`, `zora`
+`acu`, `acx`, `aero`, `ai`, `aixbt`, `ap3x`, `apxusd`, `apyusd`, `auki`, `aurora`, `ausd`, `avnt`, `avusd`, `awe`, `axis`, `axl`, `b3`, `bdca`, `bera`, `bio`, `bnkr`, `bold`, `brett`, `brz`, `carv`, `cash`, `cashcat`, `celo`, `celr`, `chfau`, `chip`, `cow`, `crvusd`, `cusd`, `cvx`, `cx`, `dbr`, `degen`, `dg`, `dia`, `diem`, `dinero`, `dka`, `dodo`, `dola`, `drv`, `earnusd`, `edge`, `eigen`, `elsa`, `ethfi`, `eul`, `eure`, `eusd`, `ewt`, `flock`, `floki`, `folks`, `frax`, `frxusd`, `fxsave`, `g`, `gen`, `geod`, `gho`, `glm`, `hair`, `home`, `hunt`, `hyper`, `icnt`, `iusd`, `kaito`, `keep`, `kmno`, `kntq`, `kta`, `linea`, `lisusd`, `lit`, `lusd`, `magic`, `mask`, `metis`, `mey`, `moca`, `mog`, `montra`, `morpho`, `move`, `msusd`, `musd`, `mvl`, `nalpha`, `neiro`, `nock`, `npc`, `o`, `ocean`, `ogn`, `ohm`, `orbio`, `orbs`, `peaq`, `pmusd`, `pod`, `pons`, `portal`, `pro`, `rave`, `red`, `reusd`, `river`, `rlusd`, `rpl`, `rsc`, `rsr`, `sapien`, `sbc`, `sfrxusd`, `sign`, `sky`, `slc`, `slp`, `sogni`, `soon`, `soso`, `spk`, `spx`, `sqd`, `syn`, `syrup`, `t`, `tao`, `temple`, `tgbp`, `tig`, `toshi`, `trb`, `trust`, `u`, `usd0`, `usd3`, `usdai`, `usdat`, `usdf`, `usdg`, `usds`, `usual`, `uty`, `vana`, `vanta`, `velvet`, `virtual`, `vvv`, `w`, `wct`, `wld`, `wmtx`, `xdp`, `xsgd`, `yb`, `ygg`, `yusd`, `zama`, `zchf`, `zest`, `zeta`, `zora`
 
 ```
 MIT License
@@ -60,12 +60,42 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 These icons are rendered from [0xa3k5/web3icons](https://github.com/0xa3k5/web3icons), resized and, where needed, cropped to a circle. They are covered by the license below, not by this package's CC0-1.0 license.
 
-`a`, `adi`, `agix`, `aioz`, `akt`, `aleo`, `ar`, `arpa`, `arrr`, `astr`, `auction`, `axs`, `bdx`, `bnx`, `btse`, `cake`, `ccd`, `cetus`, `cfg`, `cfx`, `chr`, `ckb`, `coti`, `ctc`, `ctsi`, `cxo`, `dep`, `dexe`, `dydx`, `egld`, `elon`, `ens`, `erg`, `ethw`, `eurc`, `fdusd`, `flow`, `flr`, `gal`, `gala`, `gmx`, `hez`, `hive`, `hnt`, `id`, `inj`, `iota`, `jasmy`, `kaia`, `kas`, `kau`, `kava`, `koge`, `lcs`, `lcx`, `ldo`, `lon`, `luna`, `lunc`, `meme`, `mina`, `mngo`, `mon`, `mplx`, `mwc`, `mx`, `nct`, `nos`, `nxm`, `nym`, `omi`, `ordi`, `osmo`, `ozo`, `pendle`, `people`, `pha`, `pinksale`, `pol`, `polyx`, `popcat`, `prom`, `pundix`, `pyth`, `pyusd`, `qanx`, `rail`, `rlb`, `ron`, `rose`, `rune`, `s`, `sei`, `sfp`, `sftmx`, `sgb`, `shx`, `srx`, `ssv`, `sui`, `swftc`, `taiko`, `tfuel`, `tia`, `torn`, `trac`, `tribe`, `twt`, `uqc`, `usde`, `ustc`, `utya`, `vr`, `waxp`, `wbt`, `wemix`, `xaut`, `xch`, `xdc`, `xec`, `xpl`, `xvs`, `xyo`, `zano`
+`a`, `adi`, `agix`, `aioz`, `akt`, `aleo`, `ali`, `ar`, `arpa`, `arrr`, `astr`, `auction`, `axs`, `bdx`, `bnx`, `btse`, `cake`, `ccd`, `cetus`, `cfg`, `cfx`, `chr`, `ckb`, `coti`, `ctc`, `ctsi`, `cxo`, `dep`, `dexe`, `dydx`, `egld`, `elon`, `ens`, `erg`, `ethw`, `eurc`, `fdusd`, `flow`, `flr`, `gal`, `gala`, `gmx`, `hez`, `hive`, `hnt`, `id`, `inj`, `iota`, `jasmy`, `kaia`, `kas`, `kau`, `kava`, `koge`, `lcs`, `lcx`, `ldo`, `lon`, `luna`, `lunc`, `meme`, `mina`, `mngo`, `mon`, `mplx`, `mwc`, `mx`, `nct`, `nos`, `nxm`, `nym`, `omi`, `ordi`, `osmo`, `ozo`, `pendle`, `people`, `pha`, `pinksale`, `pol`, `polyx`, `popcat`, `prom`, `pundix`, `pyth`, `pyusd`, `qanx`, `rail`, `rlb`, `ron`, `rose`, `rune`, `s`, `sei`, `sfp`, `sftmx`, `sgb`, `shx`, `srx`, `ssv`, `sui`, `swftc`, `taiko`, `tfuel`, `tia`, `torn`, `trac`, `tribe`, `twt`, `uqc`, `usde`, `ustc`, `utya`, `vr`, `waxp`, `wbt`, `wemix`, `xaut`, `xch`, `xdc`, `xec`, `xpl`, `xvs`, `xyo`, `zano`
 
 ```
 MIT License
 
 Copyright (c) 2024 0xa3k5
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## trustwallet/assets
+
+These icons are rendered from [trustwallet/assets](https://github.com/trustwallet/assets), resized and, where needed, cropped to a circle. They are covered by the license below, not by this package's CC0-1.0 license.
+
+`aevo`, `aiat`, `ain`, `alch`, `alt`, `amp`, `anime`, `anyone`, `apepe`, `arc`, `arkm`, `aster`, `ath`, `ava`, `babydoge`, `ban`, `bananas31`, `bgsc`, `bigtime`, `bome`, `bonk`, `borg`, `br`, `burn`, `cheems`, `edu`, `ekubo`, `elephant`, `elg`, `euri`, `fartcoin`, `flip`, `game`, `giga`, `gomining`, `gps`, `grass`, `hsk`, `htx`, `imx`, `io`, `jto`, `jup`, `kgen`, `lista`, `lqr`, `me`, `melania`, `mew`, `mimatic`, `moodeng`, `mubarak`, `my`, `natix`, `orca`, `pump`, `shfl`, `solv`, `spcx`, `strk`, `strx`, `super`, `tag`, `tnsr`, `tpt`, `tree`, `turbo`, `usdo`, `usdon`, `usualx`, `velo`, `wif`, `wkc`, `wlfi`, `xcn`, `zbcn`, `zerebro`
+
+```
+MIT License
+
+Copyright (c) 2019-2023 Trust Wallet
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

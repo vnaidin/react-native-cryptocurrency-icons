@@ -7,10 +7,24 @@ const REPOS = {
 	smoldapp: "SmolDapp/tokenAssets",
 	metamask: "MetaMask/contract-metadata",
 	web3icons: "0xa3k5/web3icons",
+	trustwallet: "trustwallet/assets",
 };
 
-// CoinGecko has no numeric id for Solana; this is the one SmolDapp uses.
+// CoinGecko has no numeric id for Solana and TRON. The Solana one is what
+// SmolDapp uses, the TRON one is the chain's own.
 const SOLANA_CHAIN_ID = 1151111081099710;
+const TRON_CHAIN_ID = 728126428;
+
+// Folder names in trustwallet/assets.
+const TRUSTWALLET_CHAINS = {
+	1: "ethereum",
+	56: "smartchain",
+	137: "polygon",
+	8453: "base",
+	42161: "arbitrum",
+	[SOLANA_CHAIN_ID]: "solana",
+	[TRON_CHAIN_ID]: "tron",
+};
 
 const normalize = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -74,7 +88,17 @@ const metamaskFinder = () => (coin) =>
 		return ["svg", "png"].map((ext) => `icons/${asset}.${ext}`);
 	});
 
-const FINDERS = { web3icons: web3iconsFinder, smoldapp: smoldappFinder, metamask: metamaskFinder };
+const trustwalletFinder = () => (coin) =>
+	coin.contracts
+		.filter((c) => TRUSTWALLET_CHAINS[c.chainId])
+		.map((c) => `blockchains/${TRUSTWALLET_CHAINS[c.chainId]}/assets/${c.address}/logo.png`);
+
+const FINDERS = {
+	web3icons: web3iconsFinder,
+	smoldapp: smoldappFinder,
+	metamask: metamaskFinder,
+	trustwallet: trustwalletFinder,
+};
 
 async function loadSources() {
 	const entries = await Promise.all(
@@ -99,4 +123,4 @@ async function loadSources() {
 	return Object.fromEntries(entries);
 }
 
-module.exports = { REPOS, SOLANA_CHAIN_ID, loadSources };
+module.exports = { REPOS, SOLANA_CHAIN_ID, TRON_CHAIN_ID, loadSources };

@@ -1,6 +1,6 @@
 # React Native Cryptocurrency Icons
 
-577 cryptocurrency icons as PNG components for React Native. Works with bare RN, Expo, and any Metro-based workflow — no native linking, no SVG renderer needed.
+657 cryptocurrency icons as PNG components for React Native. Works with bare RN, Expo, and any Metro-based workflow — no native linking, no SVG renderer needed.
 
 **[Browse the gallery →](https://vnaidin.github.io/react-native-cryptocurrency-icons)**
 
