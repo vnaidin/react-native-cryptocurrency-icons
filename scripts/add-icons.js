@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const sharp = require("sharp");
 const { KEEP_RANK, isCoin, fetchMarkets, fetchList, fetchPlatforms } = require("./lib/coingecko");
-const { SOLANA_CHAIN_ID, loadSources } = require("./lib/logo-sources");
+const { SOLANA_CHAIN_ID, TRON_CHAIN_ID, loadSources } = require("./lib/logo-sources");
 const { readManifest, writeManifest, coveredKeys, parseTop } = require("./lib/manifest");
 const { writeNotices } = require("./lib/notices");
 
@@ -53,6 +53,7 @@ async function render(source) {
 function describeCoins(list, platforms) {
 	const chainIds = new Map(platforms.map((p) => [p.id, p.chain_identifier]));
 	chainIds.set("solana", SOLANA_CHAIN_ID);
+	chainIds.set("tron", TRON_CHAIN_ID);
 	const nativeChains = new Map();
 	for (const p of platforms) {
 		if (!p.chain_identifier || !p.native_coin_id) continue;
